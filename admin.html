@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>অ্যাডমিন – শখের ঘুড়ি</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4f8f2;--sf:#fff;--ink:#17261c;--mut:#5a6b5f;--ln:#d9e3d6;--gr:#1e5b3a;--on:#fff;--ye:#e3a008;--er:#b3261e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a12;--sf:#16251b;--ink:#e9f3ea;--mut:#9fb3a4;--ln:#274030;--gr:#6fcf97;--on:#0e1a12;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Hind Siliguri",system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+.w{max-width:900px;margin:auto;padding:16px}
+header{background:var(--gr);color:var(--on)}
+header .w{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0 auto 0 0}
+.tab,.b{border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:7px 14px;cursor:pointer}
+header .tab{background:transparent;color:var(--on);border-color:rgba(255,255,255,.5)}
+.tab[aria-pressed="true"]{background:var(--ye);color:#2a1d00;border-color:var(--ye)}
+.b.p{background:var(--gr);color:var(--on);border-color:var(--gr);font-weight:600}
+.b.d{color:var(--er)}
+.pc,.oc,.lg form{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:14px;color:var(--mut);margin-top:8px}
+input:not([type=checkbox]),textarea,select{width:100%;border:1px solid var(--ln);background:var(--bg);border-radius:8px;padding:8px 10px}
+.r{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.r2{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.ck{display:flex;gap:8px;align-items:center;margin:0}
+.ims{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.ims span{position:relative}
+.ims img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--ln);display:block}
+.ims span button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--er);color:#fff;cursor:pointer;line-height:1}
+.up{display:inline-block;margin:0;border:1.5px dashed var(--gr);color:var(--gr);border-radius:8px;padding:6px 12px;cursor:pointer}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;gap:10px;align-items:center}
+.lg{min-height:100vh;display:grid;place-items:center;padding:16px}
+.lg form{width:min(380px,100%)}
+.st{padding:2px 10px;border-radius:99px;font-size:13px;background:var(--ln)}
+.er{color:var(--er);min-height:1.3em;margin:6px 0 0}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--gr);color:var(--on);padding:8px 18px;border-radius:99px;display:none}
+.oc ul{margin:6px 0;padding-left:20px}
+.vh{margin-top:14px;font-weight:600}
+.vrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.vrow input:not([type=checkbox]){width:auto;flex:1 1 130px}
+.up.sm{padding:4px 10px;font-size:14px}
+.vi{position:relative}.vi img{width:40px;height:40px;object-fit:cover;border-radius:6px;display:block}
+.vi button{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:0;background:var(--er);color:#fff;cursor:pointer;line-height:1;font-size:12px}
+code{background:var(--bg);padding:1px 6px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="lg" id="login"><form id="lf"><h1 style="font-size:22px;margin:0 0 8px">অ্যাডমিন লগইন</h1><label for="pw">পাসওয়ার্ড</label><input id="pw" type="password" autocomplete="current-password" required><p class="er" id="le" role="alert"></p><button class="b p" style="width:100%">লগইন</button></form></div>
+<div id="app" hidden>
+<header><div class="w"><h1>শখের ঘুড়ি – অ্যাডমিন</h1><button class="tab" data-t="pv" aria-pressed="true">পণ্য</button><button class="tab" data-t="ov" aria-pressed="false">অর্ডার</button><a class="tab" href="/" target="_blank" style="text-decoration:none">সাইট দেখুন</a><button class="tab" id="out">লগআউট</button></div></header>
+<div class="w" id="pv">
+ <div class="pc"><label for="dl">ডেলিভারি চার্জ (৳) – এটা না দিলে সাইটে অনলাইন অর্ডার বন্ধ থাকবে</label><input id="dl" type="number" min="0"></div>
+ <div class="pc"><label for="pn">পেমেন্ট নম্বর (bKash / Nagad / Rocket – Send Money)</label><input id="pn" type="tel" inputmode="tel"></div>
+ <div id="pl"></div>
+ <div class="bar"><button class="b" id="add">+ নতুন পণ্য</button><button class="b p" id="save">সংরক্ষণ করুন</button></div>
+</div>
+<div class="w" id="ov" hidden><button class="b" id="rf">রিফ্রেশ</button><div id="ol" style="margin-top:12px"></div></div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+var $=function(i){return document.getElementById(i)},S={products:[],delivery:null,pay:""},K="";
+try{K=sessionStorage.getItem("ak")||""}catch(x){}
+var e=function(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")};
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2400)}
+async function api(b){var r=await fetch("/api/admin",{method:"POST",headers:{"content-type":"application/json","x-admin-key":K},body:JSON.stringify(b)});
+ if(r.status===401){logout();throw new Error("auth")}if(!r.ok)throw new Error("server");return r.json()}
+function logout(){K="";try{sessionStorage.removeItem("ak")}catch(x){}$("app").hidden=true;$("login").hidden=false}
+async function start(){S=await (await fetch("/api/products")).json();$("login").hidden=true;$("app").hidden=false;rp()}
+$("lf").addEventListener("submit",async function(ev){ev.preventDefault();K=$("pw").value;$("le").textContent="";
+ try{await api({action:"ping"});try{sessionStorage.setItem("ak",K)}catch(x){}await start()}catch(x){$("le").textContent="পাসওয়ার্ড ঠিক নয়, অথবা Netlify-তে ADMIN_PASSWORD সেট করা হয়নি।"}});
+function rp(){$("dl").value=S.delivery==null?"":S.delivery;$("pn").value=S.pay||"";var h="";
+ S.products.forEach(function(p,i){
+  h+='<div class="pc"><div class="r"><label>নাম<input data-i="'+i+'" data-f="n" value="'+e(p.n)+'"></label><label>ক্যাটাগরি<input data-i="'+i+'" data-f="c" value="'+e(p.c)+'"></label><label>একক (পিস / কেজি / লিটার / গ্রাম…)<input data-i="'+i+'" data-f="u" value="'+e(p.u)+'"></label></div>';
+  h+='<label>বিবরণ (প্রতি লাইনে একটি পয়েন্ট)<textarea rows="3" data-i="'+i+'" data-f="d">'+e(p.d.join("\n"))+'</textarea></label><div class="ims">';
+  p.im.forEach(function(s,j){h+='<span><img src="'+e(s)+'" alt=""><button data-rm="'+i+':'+j+'" aria-label="ছবি মুছুন">×</button></span>'});
+  h+='<label class="up">+ ছবি যোগ করুন<input type="file" accept="image/*" data-up="'+i+'" hidden></label></div>';
+  h+='<label>ভেরিয়েন্টের ধরন (যেমন: সাইজ / ওজন / রঙ – একটাই হলে খালি রাখুন)<input data-i="'+i+'" data-f="vt" value="'+e(p.vt)+'"></label><div class="vh">ভেরিয়েন্ট ও দাম (প্রতিটির দাম আলাদা দেওয়া যায়)</div>';
+  p.v.forEach(function(v,j){var k=i+":"+j,a='data-i="'+i+'" data-j="'+j+'"';
+   h+='<div class="vrow"><input '+a+' data-f="l" placeholder="নাম: ১ কেজি / L / লাল" value="'+e(v.l)+'"><input type="number" min="0" step="any" '+a+' data-f="p" placeholder="দাম ৳" value="'+(v.p==null?"":v.p)+'"><label class="up sm">ছবি<input type="file" accept="image/*" data-upv="'+k+'" hidden></label>'+(v.im?'<span class="vi"><img src="'+e(v.im)+'" alt=""><button data-rmv="'+k+'" aria-label="ছবি মুছুন">×</button></span>':"")+'<label class="ck"><input type="checkbox" '+a+' data-f="s"'+(v.s?" checked":"")+'> শেষ</label>'+(p.v.length>1?'<button class="b d" data-dv="'+k+'" aria-label="ভেরিয়েন্ট মুছুন">×</button>':"")+'</div>'});
+  h+='<button class="b" data-av="'+i+'" style="margin-top:10px">+ ভেরিয়েন্ট যোগ করুন</button><div class="r2"><label class="ck"><input type="checkbox" data-i="'+i+'" data-f="soldout"'+(p.soldout?" checked":"")+'> পুরো পণ্য স্টক শেষ</label><button class="b d" data-del="'+i+'">পণ্য মুছুন</button></div></div>'});
+ $("pl").innerHTML=h||"<p>কোনো পণ্য নেই। “নতুন পণ্য” চাপুন।</p>"}
+document.addEventListener("input",function(ev){var t=ev.target;if(t.id==="dl"){S.delivery=t.value===""?null:Number(t.value);return}if(t.id==="pn"){S.pay=t.value;return}
+ var i=t.dataset.i,j=t.dataset.j,f=t.dataset.f;if(i==null||!f)return;var o=j!=null?S.products[i].v[j]:S.products[i];
+ if(f==="p")o.p=t.value===""?null:Number(t.value);else if(f==="d")o.d=t.value.split("\n").map(function(s){return s.trim()}).filter(Boolean);else if(f==="soldout"||f==="s")o[f]=t.checked;else o[f]=t.value});
+function up(file){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+ var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);toast("ছবি আপলোড হচ্ছে…");
+ api({action:"upload",dataUrl:c.toDataURL("image/jpeg",.82)}).then(function(r){res(r.url)},rej)};im.onerror=rej;im.src=fr.result};fr.readAsDataURL(file)})}
+var PML={cod:"ক্যাশ অন ডেলিভারি",bkash:"bKash",nagad:"Nagad",rocket:"Rocket"},LB={new:"নতুন",confirmed:"নিশ্চিত",shipped:"পাঠানো হয়েছে",cancelled:"বাতিল"},PS={pending:"যাচাই বাকি",verified:"পেমেন্ট যাচাই হয়েছে",rejected:"পেমেন্ট সমস্যা"};
+function wa(ph){var d=String(ph).replace(/\D/g,"");if(d.indexOf("01")===0)d="88"+d;return"https://wa.me/"+d}
+function sel(attr,key,opts,cur){var h='<select '+attr+'="'+e(key)+'" aria-label="অবস্থা" style="width:auto">';Object.keys(opts).forEach(function(k){h+='<option value="'+k+'"'+(cur===k?" selected":"")+'>'+opts[k]+'</option>'});return h+"</select>"}
+async function lo(){$("ol").innerHTML="<p>লোড হচ্ছে…</p>";var r=await api({action:"orders"}),h="";
+ r.orders.forEach(function(o){var it="";(o.items||[]).forEach(function(x){it+="<li>"+e(x.name)+(x.variant?" ("+e(x.variant)+")":"")+" × "+x.qty+" "+e(x.unit||"")+" = ৳"+x.price*x.qty+"</li>"});
+  h+='<div class="oc"><div class="r2" style="margin:0"><strong>#'+e(o.id)+'</strong><span class="st">'+LB[o.status]+'</span></div><small>'+new Date(o.at).toLocaleString("bn-BD")+'</small><ul>'+it+'</ul><div>পণ্য ৳'+o.subtotal+' + ডেলিভারি ৳'+o.delivery+' = <strong>৳'+o.total+'</strong></div>';
+  h+='<p style="margin:6px 0">পেমেন্ট: <strong>'+PML[o.method]+'</strong>'+(o.method!=="cod"?' · প্রেরক '+e(o.sender)+' · TrxID <code>'+e(o.trx)+'</code>':" (ডেলিভারিতে টাকা নেবেন)")+'</p>';
+  h+='<p style="margin:6px 0">'+e(o.name)+' · <a href="tel:'+e(o.phone)+'">'+e(o.phone)+'</a> · <a href="'+wa(o.phone)+'" target="_blank" rel="noopener">WhatsApp</a><br>'+e(o.address)+'</p><div class="r2"><span>'+sel("data-st",o.key,LB,o.status)+(o.method!=="cod"?" "+sel("data-ps",o.key,PS,o.payStatus):"")+'</span><button class="b d" data-od="'+e(o.key)+'">মুছুন</button></div></div>'});
+ $("ol").innerHTML=h||"<p>এখনো কোনো অর্ডার আসেনি।</p>"}
+document.addEventListener("change",function(ev){var t=ev.target,d=t.dataset;
+ if(d.up!=null&&t.files[0])up(t.files[0]).then(function(u){S.products[+d.up].im.push(u);rp();toast("ছবি যোগ হয়েছে। সংরক্ষণ করুন।")}).catch(function(){toast("আপলোড হয়নি")});
+ if(d.upv&&t.files[0]){var a=d.upv.split(":");up(t.files[0]).then(function(u){S.products[a[0]].v[a[1]].im=u;rp();toast("ছবি যোগ হয়েছে। সংরক্ষণ করুন।")}).catch(function(){toast("আপলোড হয়নি")})}
+ if(d.st)api({action:"status",key:d.st,value:t.value}).then(function(){toast("অবস্থা বদলানো হয়েছে");lo()});
+ if(d.ps)api({action:"pay",key:d.ps,value:t.value}).then(function(){toast("পেমেন্টের অবস্থা বদলানো হয়েছে");lo()})});
+document.addEventListener("click",function(ev){var t=ev.target.closest("button");if(!t)return;var d=t.dataset,a;
+ if(d.t){["pv","ov"].forEach(function(k){$(k).hidden=k!==d.t});document.querySelectorAll("[data-t]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===d.t)});if(d.t==="ov")lo()}
+ if(d.rm){a=d.rm.split(":");S.products[a[0]].im.splice(a[1],1);rp()}
+ if(d.rmv){a=d.rmv.split(":");S.products[a[0]].v[a[1]].im="";rp()}
+ if(d.dv){a=d.dv.split(":");S.products[a[0]].v.splice(a[1],1);rp()}
+ if(d.av){S.products[d.av].v.push({id:"v"+Date.now().toString(36),l:"",p:null,s:false,im:""});rp()}
+ if(d.del&&confirm("এই পণ্য মুছে ফেলবেন?")){S.products.splice(d.del,1);rp()}
+ if(d.od&&confirm("এই অর্ডার মুছে ফেলবেন?"))api({action:"delete",key:d.od}).then(lo);
+ if(t.id==="add"){S.products.push({id:"p"+Date.now().toString(36),n:"নতুন পণ্য",c:"অন্যান্য",u:"পিস",vt:"",soldout:false,im:[],d:[],v:[{id:"v1",l:"",p:null,s:false,im:""}]});rp();window.scrollTo(0,document.body.scrollHeight)}
+ if(t.id==="save")api({action:"save",data:{delivery:S.delivery,pay:S.pay,products:S.products}}).then(function(r){S=r;rp();toast("সংরক্ষিত হয়েছে। সাইটে এখনই দেখা যাবে।")}).catch(function(){toast("সংরক্ষণ হয়নি, আবার চেষ্টা করুন")});
+ if(t.id==="rf")lo();if(t.id==="out")logout()});
+if(K)api({action:"ping"}).then(start).catch(function(){});
+
+</script>
+</body>
+</html>
