@@ -83,22 +83,6 @@ footer p{margin:2px 0}
 .md-b{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:640px){.md-b{grid-template-columns:1.1fr 1fr}}
 .ph{color:var(--mut);padding:30px 0}
-.vs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
-.vs button{border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:6px 12px;cursor:pointer}
-.vs button[aria-pressed="true"]{border-color:var(--gr);background:var(--gr);color:var(--on-gr)}
-.vs button:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
-.mi{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
-.th{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.th button{padding:0;border:2px solid transparent;border-radius:8px;background:none;cursor:pointer}
-.th button[aria-pressed="true"]{border-color:var(--gr)}
-.th img{width:56px;height:56px;object-fit:cover;border-radius:6px;display:block}
-.ft .po{display:flex;gap:10px;align-items:center;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;color:var(--ink);font-size:16px}
-.ft .po input{width:auto}
-.pi{background:var(--bg);border:1px dashed var(--gr);border-radius:10px;padding:12px;margin-top:10px;font-size:15px}
-.num{font:600 20px ui-monospace,monospace;letter-spacing:.5px;margin:4px 0}
-.pr small{font-weight:400;color:var(--mut)}
-.ok{text-align:center;padding:30px 12px}
-.cp{font:inherit;font-size:14px;border:1px solid var(--ln);background:var(--sf);border-radius:6px;padding:2px 10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -113,106 +97,67 @@ footer p{margin:2px 0}
 <section id="products"><div class="w"><h2>আমাদের পণ্য</h2><div class="chips" id="chips" role="group" aria-label="ক্যাটাগরি"></div><div class="grid" id="grid"></div></div></section>
 <section id="about"><div class="w"><h2>আমাদের কথা</h2><div class="two"><div class="box"><p>শখের ঘুড়ি পাবনার একটি অনলাইন দোকান। আমরা খাঁটি সরিষার তেল ও পাবনার গাওয়া ঘি, পুঁতির তৈরি নান্দনিক সামগ্রী এবং প্রতিদিনের কাজের কিছু ঘরোয়া পণ্য আপনার কাছে পৌঁছে দিই।</p></div><div class="box"><p>[এখানে আপনার দোকানের গল্প যোগ করুন, যেমন কবে শুরু করেছেন এবং পণ্য কোথা থেকে আনেন।]</p></div></div></div></section>
 <section id="faq"><div class="w"><h2>সাধারণ প্রশ্ন</h2>
-<details><summary>কীভাবে অর্ডার করব?</summary><p>পছন্দের পণ্য (সাইজ বা পরিমাণ বেছে) কার্টে যোগ করুন, তারপর “চেকআউটে যান” চাপুন। নাম, মোবাইল নম্বর ও ঠিকানা দিয়ে পেমেন্ট পদ্ধতি বেছে অর্ডার নিশ্চিত করুন।</p></details>
-<details><summary>কীভাবে টাকা দেব?</summary><p>ক্যাশ অন ডেলিভারি অথবা bKash, Nagad, Rocket-এ Send Money করে। Send Money করলে চেকআউটে যে নম্বর থেকে পাঠিয়েছেন সেটি ও TrxID দিতে হবে।</p></details>
-<details><summary>ডেলিভারি কি সারা দেশে?</summary><p>হ্যাঁ, সারা দেশে হোম ডেলিভারি দেওয়া হয়। ডেলিভারি চার্জ চেকআউটে দেখতে পাবেন।</p></details>
-<details><summary>অর্ডার দেওয়ার পর কী হবে?</summary><p>আপনি একটি অর্ডার নম্বর পাবেন। আমরা ফোনে অর্ডার নিশ্চিত করব।</p></details></div></section>
+<details><summary>কীভাবে অর্ডার করব?</summary><p>পণ্য কার্টে যোগ করে নাম, ফোন নম্বর ও ঠিকানা দিন। “WhatsApp-এ অর্ডার পাঠান” চাপলে আপনার অর্ডার আমাদের WhatsApp-এ চলে যাবে।</p></details>
+<details><summary>ডেলিভারি কি সারা দেশে?</summary><p>হ্যাঁ, সারা দেশে হোম ডেলিভারি দেওয়া হয়। ডেলিভারি চার্জ অর্ডার নিশ্চিত করার সময় জানানো হবে।</p></details>
+<details><summary>পণ্যের দাম কত?</summary><p>দাম অর্ডার নিশ্চিত করার সময় WhatsApp-এ জানানো হবে।</p></details>
+<details><summary>টাকা কীভাবে দেব?</summary><p>পেমেন্টের পদ্ধতি অর্ডার নিশ্চিত করার সময় জানানো হবে। এই সাইটে অনলাইন পেমেন্ট নেই।</p></details></div></section>
 <section id="contact"><div class="w"><h2>যোগাযোগ</h2><div class="box"><p><strong>ঠিকানা:</strong> পাবনা, পাবনা, বাংলাদেশ, ৬৬৩০</p><p><strong>ফোন ও WhatsApp:</strong> <a href="tel:+8801887711403">+৮৮০ ১৮৮৭-৭১১৪০৩</a></p><p><strong>ইমেইল:</strong> <a href="mailto:anamulsarkar68@gmail.com">anamulsarkar68@gmail.com</a></p><p><strong>সময়:</strong> সবসময় খোলা</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn y" id="wa1" target="_blank" rel="noopener">WhatsApp-এ মেসেজ</a><a class="btn o" id="fb" target="_blank" rel="noopener">Facebook পেজ</a></div></div></div></section>
 </main>
 <footer><div class="w"><p><strong>শখের ঘুড়ি</strong> – খাঁটি পণ্যে, বিশ্বাস অটুট</p><p>পাবনা, বাংলাদেশ · +৮৮০ ১৮৮৭-৭১১৪০৩</p></div></footer>
 <div id="sh"></div>
-<aside id="dr" aria-label="কার্ট" aria-hidden="true"><div class="dh"><h2 style="font-size:20px" id="dt">আপনার কার্ট</h2><button class="x" id="cl" aria-label="বন্ধ করুন">×</button></div><div class="its" id="its"></div><div class="ft" id="ft"></div></aside>
+<aside id="dr" aria-label="কার্ট" aria-hidden="true"><div class="dh"><h2 style="font-size:20px">আপনার কার্ট</h2><button class="x" id="cl" aria-label="বন্ধ করুন">×</button></div><div class="its" id="its"></div><div class="ft" id="ft"></div></aside>
 <div id="md" role="dialog" aria-modal="true" aria-label="পণ্যের বিবরণ"></div>
 <script>
-var CFG={tel:"01887711403",wa:"8801887711403",pay:"01887711403",fb:"https://www.facebook.com/sokherghuri26",delivery:null};
-var PM={cod:"ক্যাশ অন ডেলিভারি",bkash:"bKash",nagad:"Nagad",rocket:"Rocket"};
-var P=[],cart={},cat="সব",step="cart",done=null,mv=null;
-var $=function(i){return document.getElementById(i)},bn=function(n){return Number(n).toLocaleString("bn-BD")},tk=function(n){return"৳"+bn(n)};
-var esc=function(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")};
+var CFG={wa:"8801887711403",fb:"https://www.facebook.com/sokherghuri26",delivery:null};
+var P=[];
+var cart={},cat="সব",bn=function(n){return n.toLocaleString("bn-BD")},tk=function(n){return"৳"+bn(n)};
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")};
 var find=function(id){return P.filter(function(p){return p.id===id})[0]};
-function sv(){try{localStorage.setItem("sg-cart",JSON.stringify(cart))}catch(x){}}
-function sellable(p){return p.soldout?[]:p.v.filter(function(v){return v.p!=null&&!v.s})}
-function priceTxt(p){var a=sellable(p).map(function(v){return v.p});
- if(!a.length)return'<span class="pr q">'+(p.soldout||p.v.every(function(v){return v.s})?"স্টক শেষ":"দাম শীঘ্রই জানানো হবে")+'</span>';
- var lo=Math.min.apply(0,a),hi=Math.max.apply(0,a);return'<span class="pr">'+(lo===hi?tk(lo):tk(lo)+" থেকে")+' <small>/ '+esc(p.u)+'</small></span>'}
-function chips(){var cs=["সব"],h="";P.forEach(function(p){if(cs.indexOf(p.c)<0)cs.push(p.c)});cs.forEach(function(c){h+='<button class="chip" data-c="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(c)+'</button>'});$("chips").innerHTML=h}
-function grid(){var h="";P.filter(function(p){return cat==="সব"||p.c===cat}).forEach(function(p){var s=sellable(p),b;
- if(!s.length)b='<button class="btn" disabled>'+(p.soldout||p.v.every(function(v){return v.s})?"স্টক শেষ":"শীঘ্রই আসছে")+'</button>';
- else if(p.v.length>1)b='<button class="btn" data-v="'+p.id+'">অপশন বেছে নিন</button>';
- else b='<button class="btn" data-add="'+p.id+'|'+p.v[0].id+'">কার্টে যোগ করুন</button>';
- h+='<article class="card"><button data-v="'+p.id+'" aria-label="'+esc(p.n)+' – বিস্তারিত"><img src="'+esc(p.im[0]||"")+'" alt="'+esc(p.n)+'" loading="lazy"></button><div class="ci"><h3>'+esc(p.n)+'</h3><small>'+esc(p.c)+'</small>'+priceTxt(p)+'<div class="cr"><button class="btn o" data-v="'+p.id+'">বিস্তারিত</button>'+b+'</div></div></article>'});
- $("grid").innerHTML=h||'<p class="ph">এই ক্যাটাগরিতে কোনো পণ্য নেই।</p>'}
-function openM(id){var p=find(id),f=sellable(p)[0]||p.v[0];mv={pid:id,vi:p.v.indexOf(f),q:1,img:f.im||p.im[0]||""};rm();$("md").style.display="block";$("sh").style.display="block"}
-function rm(){var p=find(mv.pid),v=p.v[mv.vi],ims=[];p.im.concat(p.v.map(function(x){return x.im}).filter(Boolean)).forEach(function(s){if(ims.indexOf(s)<0)ims.push(s)});
- var h='<div style="display:flex;justify-content:space-between;gap:10px"><h2 style="font-size:22px">'+esc(p.n)+'</h2><button class="x" data-x="1" aria-label="বন্ধ করুন">×</button></div><div class="md-b"><div><img class="mi" src="'+esc(mv.img||ims[0]||"")+'" alt="'+esc(p.n)+'">';
- if(ims.length>1){h+='<div class="th">';ims.forEach(function(s){h+='<button data-mi="'+esc(s)+'" aria-pressed="'+(s===mv.img)+'" aria-label="ছবি দেখুন"><img src="'+esc(s)+'" alt=""></button>'});h+='</div>'}
- h+='</div><div><small>'+esc(p.c)+'</small><ul style="padding-left:20px">';p.d.forEach(function(x){h+='<li>'+esc(x)+'</li>'});h+='</ul>';
- if(p.v.length>1||v.l){h+='<div><strong>'+esc(p.vt||"অপশন")+'</strong></div><div class="vs">';
-  p.v.forEach(function(x,j){h+='<button data-mvv="'+j+'" aria-pressed="'+(j===mv.vi)+'"'+((x.s||p.soldout||x.p==null)?" disabled":"")+'>'+esc(x.l||"সাধারণ")+(x.p!=null?" · "+tk(x.p):"")+'</button>'});h+='</div>'}
- var ok=!p.soldout&&!v.s&&v.p!=null;
- h+='<div class="pr" style="font-size:22px">'+(v.p!=null?tk(v.p)+' <small>/ '+esc(p.u)+'</small>':'দাম শীঘ্রই জানানো হবে')+'</div>';
- if(ok)h+='<div class="qt" style="margin:12px 0"><button data-mq="-1" aria-label="কমান">−</button><span>'+bn(mv.q)+' '+esc(p.u)+'</span><button data-mq="1" aria-label="বাড়ান">+</button></div><button class="btn" data-addm="1">কার্টে যোগ করুন · '+tk(v.p*mv.q)+'</button>';
- else h+='<div style="margin-top:12px"><button class="btn" disabled>'+(v.p==null?"শীঘ্রই আসছে":"স্টক শেষ")+'</button></div>';
- $("md").innerHTML=h+'</div></div>'}
-function lines(){var r=[];for(var k in cart){var a=k.split("|"),p=find(a[0]),v=p&&p.v.filter(function(x){return x.id===a[1]})[0];if(p&&v&&v.p!=null)r.push({k:k,p:p,v:v,q:cart[k]})}return r}
-function totals(){var L=lines(),s=0,n=0;L.forEach(function(l){s+=l.v.p*l.q;n+=l.q});var d=CFG.delivery;return{L:L,n:n,s:s,d:d,t:d==null?null:s+d}}
-function prune(){for(var k in cart){var a=k.split("|"),p=find(a[0]),v=p&&p.v.filter(function(x){return x.id===a[1]})[0];if(!p||!v||v.p==null||v.s||p.soldout)delete cart[k]}sv()}
-function sums(T){return'<div class="sm"><span>পণ্যের দাম</span><span>'+tk(T.s)+'</span></div><div class="sm"><span>ডেলিভারি চার্জ</span><span>'+(T.d==null?"—":tk(T.d))+'</span></div><div class="sm t"><span>মোট</span><span>'+(T.t==null?"—":tk(T.t))+'</span></div>'}
-function coHtml(T){return sums(T)+'<label for="nm">আপনার নাম</label><input id="nm" autocomplete="name"><label for="ph">মোবাইল নম্বর</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel"><label for="ad">ডেলিভারির ঠিকানা</label><textarea id="ad" rows="2" autocomplete="street-address"></textarea><input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">'
- +'<div style="margin-top:12px;font-weight:600">পেমেন্ট পদ্ধতি</div>'+Object.keys(PM).map(function(k,i){return'<label class="po"><input type="radio" name="pm" value="'+k+'"'+(i?"":" checked")+'> '+PM[k]+'</label>'}).join("")
- +'<div class="pi" id="pi"></div><p class="er" id="er" role="alert"></p><button class="btn y" id="sub" style="width:100%">অর্ডার নিশ্চিত করুন</button><button class="btn o" data-go="cart" style="width:100%;margin-top:8px">← কার্টে ফিরুন</button>'}
-function rpi(){var el=$("pi");if(!el)return;var m=document.querySelector('input[name="pm"]:checked').value,T=totals(),s0=$("sd")?$("sd").value:"",t0=$("tx")?$("tx").value:"";
- if(m==="cod"){el.innerHTML='পণ্য হাতে পেয়ে <strong>'+tk(T.t)+'</strong> টাকা দিন।';return}
- el.innerHTML='<div>আপনার <strong>'+PM[m]+'</strong> অ্যাপ থেকে এই নম্বরে <strong>Send Money</strong> করুন:</div><div class="num">'+esc(CFG.pay)+' <button class="cp" type="button" data-cp="1">কপি</button></div><div>পাঠানোর পরিমাণ: <strong>'+tk(T.t)+'</strong></div><label for="sd">যে নম্বর থেকে পাঠিয়েছেন</label><input id="sd" type="tel" inputmode="tel"><label for="tx">ট্রানজেকশন আইডি (TrxID)</label><input id="tx" autocapitalize="characters" autocomplete="off"><small style="color:var(--mut)">টাকা পাঠানোর পর মেসেজে থাকা TrxID এখানে দিন। আমরা মিলিয়ে নিয়ে অর্ডার নিশ্চিত করব।</small>';
- $("sd").value=s0;$("tx").value=t0}
-function draw(){var T=totals(),its=$("its"),ft=$("ft");$("cnt").textContent=bn(T.n);
- $("dt").textContent=step==="co"?"চেকআউট":step==="done"?"অর্ডার সম্পন্ন":"আপনার কার্ট";its.hidden=false;
- if(step==="done"&&done){its.innerHTML='<div class="ok"><h2 style="font-size:24px">অর্ডার সম্পন্ন হয়েছে</h2><p>অর্ডার নম্বর <strong>#'+esc(done.id)+'</strong> (লিখে রাখুন)</p><p>মোট: <strong>'+tk(done.total)+'</strong> · '+PM[done.method]+'</p><p>'+(done.method==="cod"?"পণ্য হাতে পেয়ে টাকা দিন।":"আপনার TrxID মিলিয়ে আমরা অর্ডার নিশ্চিত করব।")+' আমরা শীঘ্রই ফোনে যোগাযোগ করব।</p></div>';ft.innerHTML='<button class="btn" data-done="1" style="width:100%">কেনাকাটা চালিয়ে যান</button>';return}
- if(step==="co"&&T.n){its.hidden=true;ft.innerHTML=coHtml(T);rpi();return}
- step="cart";var h="";
- T.L.forEach(function(l){h+='<div class="it"><img src="'+esc(l.v.im||l.p.im[0]||"")+'" alt=""><div><div style="font-size:15px">'+esc(l.p.n)+'</div>'+(l.v.l?'<small style="color:var(--mut)">'+esc((l.p.vt?l.p.vt+": ":"")+l.v.l)+'</small>':"")+'<div class="qt"><button data-m="'+esc(l.k)+'" aria-label="কমান">−</button><span>'+bn(l.q)+' '+esc(l.p.u)+'</span><button data-pl="'+esc(l.k)+'" aria-label="বাড়ান">+</button></div></div><div class="pr" style="font-size:15px">'+tk(l.v.p*l.q)+'</div></div>'});
- its.innerHTML=h||'<p class="ph">কার্ট খালি। পছন্দের পণ্য কার্টে যোগ করুন।</p>';
- ft.innerHTML=T.n?sums(T)+(T.d==null?'<p class="er">এই মুহূর্তে অনলাইন অর্ডার বন্ধ আছে। ফোনে অর্ডার করুন: '+CFG.tel+'</p>':'<button class="btn y" data-go="co" style="width:100%;margin-top:12px">চেকআউটে যান</button>'):""}
+function pr(p){return p.p==null?'<span class="pr q">দাম জানতে মেসেজ করুন</span>':'<span class="pr">'+tk(p.p)+'</span>'}
+function chips(){var h="",cs=["সব"];P.forEach(function(p){if(cs.indexOf(p.c)<0)cs.push(p.c)});
+ cs.forEach(function(c){h+='<button class="chip" data-c="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(c)+'</button>'});$("chips").innerHTML=h}
+function grid(){var h="";P.filter(function(p){return cat==="সব"||p.c===cat}).forEach(function(p){
+ h+='<article class="card"><button data-v="'+esc(p.id)+'" aria-label="'+esc(p.n)+' – বিস্তারিত"><img src="'+esc(p.im[0]||'')+'" alt="'+esc(p.n)+'" loading="lazy"></button><div class="ci"><h3>'+esc(p.n)+'</h3><small>'+esc(p.c)+'</small>'+pr(p)+'<div class="cr"><button class="btn o" data-v="'+esc(p.id)+'">বিস্তারিত</button>'+(p.soldout?'<button class="btn" disabled>স্টক শেষ</button>':'<button class="btn" data-a="'+esc(p.id)+'">কার্টে যোগ করুন</button>')+'</div></div></article>'});$("grid").innerHTML=h}
+function calc(){var n=0,t=0,ok=true;for(var id in cart){var p=find(id),q=cart[id];n+=q;if(p.p==null)ok=false;else t+=p.p*q}return{n:n,t:t,ok:ok}}
+function draw(){var s=calc(),h="";$("cnt").textContent=bn(s.n);
+ for(var id in cart){var p=find(id),q=cart[id];h+='<div class="it"><img src="'+esc(p.im[0]||'')+'" alt=""><div><div style="font-size:15px">'+esc(p.n)+'</div><div class="qt"><button data-m="'+id+'" aria-label="কমান">−</button><span>'+bn(q)+'</span><button data-pl="'+id+'" aria-label="বাড়ান">+</button></div></div><div class="pr" style="font-size:15px">'+(p.p==null?"দাম নিশ্চিত হবে":tk(p.p*q))+'</div></div>'}
+ $("its").innerHTML=h||'<p class="ph">কার্ট খালি। পছন্দের পণ্য কার্টে যোগ করুন।</p>';
+ var dv=CFG.delivery==null?"অর্ডারের সময় জানানো হবে":tk(CFG.delivery);
+ var tot=(s.ok&&CFG.delivery!=null)?tk(s.t+CFG.delivery):"অর্ডারের সময় জানানো হবে";
+ $("ft").innerHTML=s.n?'<div class="sm"><span>সাবটোটাল</span><span>'+(s.ok?tk(s.t):"দাম নিশ্চিত হবে")+'</span></div><div class="sm"><span>ডেলিভারি চার্জ</span><span>'+dv+'</span></div><div class="sm t"><span>মোট</span><span>'+tot+'</span></div><label for="nm">আপনার নাম</label><input id="nm" autocomplete="name"><label for="ph">ফোন নম্বর</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel"><label for="ad">ডেলিভারির ঠিকানা</label><textarea id="ad" rows="2" autocomplete="street-address"></textarea><p class="er" id="er" role="alert"></p><button class="btn y" id="ord" style="width:100%">WhatsApp-এ অর্ডার পাঠান</button>':""}
 function show(o){$("dr").classList.toggle("on",o);$("dr").setAttribute("aria-hidden",!o);$("sh").style.display=o?"block":"none"}
+function modal(id){var p=find(id),h='<div style="display:flex;justify-content:space-between"><h2 style="font-size:22px">'+esc(p.n)+'</h2><button class="x" data-x="1" aria-label="বন্ধ করুন">×</button></div><div class="md-b"><div class="gal">';
+ p.im.forEach(function(s){h+='<img src="'+esc(s)+'" alt="'+esc(p.n)+'">'});
+ h+='</div><div><p><small>'+p.c+'</small></p><ul style="padding-left:20px">';p.d.forEach(function(x){h+='<li>'+esc(x)+'</li>'});
+ h+='</ul>'+pr(p)+'<div style="margin-top:14px">'+(p.soldout?'<button class="btn" disabled>স্টক শেষ</button>':'<button class="btn" data-a="'+esc(p.id)+'">কার্টে যোগ করুন</button>')+'</div></div></div>';
+ $("md").innerHTML=h;$("md").style.display="block";$("sh").style.display="block";$("md").querySelector(".x").focus()}
 function closeAll(){$("md").style.display="none";show(false)}
-function add(k,q){cart[k]=Math.min(99,(cart[k]||0)+q);sv();step="cart";draw();$("md").style.display="none";show(true)}
-async function submit(){var T=totals(),er=$("er"),m=document.querySelector('input[name="pm"]:checked').value,PH=/^(\+?88)?01\d{9}$/;
- var nm=$("nm").value.trim(),ph=$("ph").value.replace(/[\s-]/g,""),ad=$("ad").value.trim(),sd=$("sd")?$("sd").value.replace(/[\s-]/g,""):"",tx=$("tx")?$("tx").value.trim():"";
- if(!nm||!ad||!PH.test(ph)){er.textContent="নাম, ঠিকানা এবং ১১ সংখ্যার মোবাইল নম্বর (যেমন ০১৭১২৩৪৫৬৭৮) দিন।";return}
- if(m!=="cod"&&(!PH.test(sd)||!/^[A-Za-z0-9]{6,20}$/.test(tx))){er.textContent="যে নম্বর থেকে টাকা পাঠিয়েছেন সেটি এবং ট্রানজেকশন আইডি (TrxID) দিন।";return}
- var b=$("sub");b.disabled=true;er.textContent="অর্ডার পাঠানো হচ্ছে…";
- try{var r=await fetch("/api/order",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:nm,phone:ph,address:ad,method:m,sender:sd,trx:tx,website:$("hp").value,items:T.L.map(function(l){return{id:l.p.id,vid:l.v.id,qty:l.q}})})});
-  var j=await r.json().catch(function(){return{}});
-  if(!r.ok){er.textContent=j.error==="price"?"কিছু পণ্যের দাম বা স্টক বদলেছে। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।":j.error==="delivery"?"এই মুহূর্তে অনলাইন অর্ডার বন্ধ আছে। ফোনে অর্ডার করুন: "+CFG.tel:"অর্ডার পাঠানো যায়নি। তথ্য দেখে আবার চেষ্টা করুন।";b.disabled=false;return}
-  done={id:j.id,total:j.total,method:m};cart={};sv();step="done";draw()}catch(x){er.textContent="ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।";b.disabled=false}}
-document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;var d=t.dataset;
+document.addEventListener("click",function(e){var t=e.target.closest("button,div#sh"),d=t?t.dataset||{}:{};if(!t)return;
  if(d.c){cat=d.c;chips();grid()}
- if(d.v)openM(d.v);
- if(d.add)add(d.add,1);
- if(d.mvv){var p=find(mv.pid);mv.vi=+d.mvv;if(p.v[mv.vi].im)mv.img=p.v[mv.vi].im;rm()}
- if(d.mi){mv.img=d.mi;rm()}
- if(d.mq){mv.q=Math.min(99,Math.max(1,mv.q+ +d.mq));rm()}
- if(d.addm){var q=find(mv.pid);add(q.id+"|"+q.v[mv.vi].id,mv.q)}
+ if(d.v)modal(d.v);
  if(d.x)closeAll();
- if(d.pl){cart[d.pl]=Math.min(99,cart[d.pl]+1);sv();draw()}
- if(d.m){if(--cart[d.m]<1)delete cart[d.m];sv();draw()}
- if(d.go){step=d.go;draw()}
- if(d.done){step="cart";closeAll();draw()}
- if(d.cp){try{navigator.clipboard.writeText(CFG.pay);t.textContent="কপি হয়েছে"}catch(x){}}
+ if(d.a&&!find(d.a).soldout){cart[d.a]=(cart[d.a]||0)+1;draw();$("md").style.display="none";show(true)}
+ if(d.pl){cart[d.pl]++;draw()}
+ if(d.m){if(--cart[d.m]<1)delete cart[d.m];draw()}
  if(t.id==="open")show(true);
- if(t.id==="cl")closeAll();
- if(t.id==="sub")submit()});
-document.getElementById("sh").addEventListener("click",closeAll);
-document.addEventListener("change",function(e){if(e.target.name==="pm")rpi()});
+ if(t.id==="cl"||t.id==="sh")closeAll();
+ if(t.id==="ord"){var nm=$("nm").value.trim(),ph=$("ph").value.trim(),ad=$("ad").value.trim();
+  if(!nm||!ad||!/^(\+?88)?01\d{9}$/.test(ph.replace(/[\s-]/g,""))){$("er").textContent="নাম, ঠিকানা এবং ১১ সংখ্যার মোবাইল নম্বর (যেমন ০১৭১২৩৪৫৬৭৮) দিন।";return}
+  var s=calc(),m="আসসালামু আলাইকুম, আমি অর্ডার করতে চাই।\n\n";
+  for(var id in cart){var p=find(id);m+="• "+p.n+" × "+bn(cart[id])+(p.p==null?"":" = "+tk(p.p*cart[id]))+"\n"}
+  m+="\nসাবটোটাল: "+(s.ok?tk(s.t):"দাম জানাবেন")+"\nডেলিভারি চার্জ: "+(CFG.delivery==null?"জানাবেন":tk(CFG.delivery))+"\n\nনাম: "+nm+"\nফোন: "+ph+"\nঠিকানা: "+ad;
+  var no=String(Math.floor(100000+Math.random()*900000)),its=[];for(var k in cart)its.push({id:k,qty:cart[k]});
+  try{fetch("/api/order",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({no:no,name:nm,phone:ph,address:ad,items:its}),keepalive:true})}catch(x){}
+  m="অর্ডার নং: #"+no+"\n"+m;
+  window.open("https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(m),"_blank");cart={};draw();closeAll()}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
 var wl="https://wa.me/"+CFG.wa+"?text="+encodeURIComponent("আসসালামু আলাইকুম, আমি আপনাদের পণ্য সম্পর্কে জানতে চাই।");
 $("wa0").href=wl;$("wa1").href=wl;$("fb").href=CFG.fb;
-try{cart=JSON.parse(localStorage.getItem("sg-cart")||"{}")}catch(x){cart={}}
 $("grid").innerHTML='<p class="ph">পণ্য লোড হচ্ছে…</p>';
-fetch("/api/products").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){P=d.products;CFG.delivery=d.delivery;CFG.pay=d.pay||CFG.pay;prune();chips();grid();draw()}).catch(function(){$("grid").innerHTML='<p class="ph">পণ্য লোড করা যায়নি। পেজ রিফ্রেশ করুন।</p>'});
+fetch("/api/products").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){P=d.products;CFG.delivery=d.delivery;chips();grid();draw()}).catch(function(){$("grid").innerHTML='<p class="ph">পণ্য লোড করা যায়নি। পেজ রিফ্রেশ করুন।</p>'});
 draw();
-
 </script>
 </body>
 </html>
